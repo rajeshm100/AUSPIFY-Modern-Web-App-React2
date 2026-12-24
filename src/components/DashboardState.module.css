@@ -1,0 +1,12 @@
+.state,
+.error {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.error {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
