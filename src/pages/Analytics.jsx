@@ -7,7 +7,7 @@ export default function Analytics({ records }) {
     <div className={styles.stack}>
       <ChartWidget
         title="Daily modal-price trend"
-        description="Record-weighted average modal price by reporting date, in INR/quintal."
+        description="Average modal price by reporting date, in INR/quintal. Points are equally spaced by report date, not elapsed time; exact dates and values appear in the table."
         data={dailyTrend(records)}
         type="trend"
       />

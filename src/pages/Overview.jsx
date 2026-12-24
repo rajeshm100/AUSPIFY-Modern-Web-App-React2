@@ -22,7 +22,7 @@ export default function Overview({ records }) {
 
       <ChartWidget
         title="Daily modal-price trend"
-        description="Average reported modal price per date, in INR/quintal. The table lists exact values."
+        description="Average modal price by reporting date, in INR/quintal. Points are equally spaced by report date, not elapsed time; exact dates and values appear in the table."
         data={dailyTrend(records)}
         type="trend"
       />
