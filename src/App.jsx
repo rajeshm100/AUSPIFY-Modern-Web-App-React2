@@ -1,11 +1,11 @@
- import { useEffect, useState } from "react";
-import Card from "./components/Card.jsx";
+import { useEffect, useState } from "react";
 import DashboardState from "./components/DashboardState.jsx";
-import DataTable from "./components/DataTable.jsx";
 import Header from "./components/Header.jsx";
 import Sidebar from "./components/Sidebar.jsx";
-import StatTile from "./components/StatTile.jsx";
 import useDashboardData from "./hooks/useDashboardData.js";
+import Analytics from "./pages/Analytics.jsx";
+import Overview from "./pages/Overview.jsx";
+import Reports from "./pages/Reports.jsx";
 import styles from "./App.module.css";
 
 const initialFilters = {
@@ -15,25 +15,14 @@ const initialFilters = {
   search: "",
 };
 
-const columns = [
-  { key: "arrivalDate", label: "Reporting date" },
-  { key: "district", label: "District" },
-  { key: "market", label: "Market" },
-  { key: "commodity", label: "Commodity" },
-  {
-    key: "modalPrice",
-    label: "Modal price (INR/quintal)",
-    render: (row) => row.modalPrice === null
-      ? "—"
-      : row.modalPrice.toLocaleString("en-IN"),
-  },
-];
+const pages = { Overview, Analytics, Reports };
 
 export default function App() {
   const [page, setPage] = useState("Overview");
   const [filters, setFilters] = useState(initialFilters);
   const [searchInput, setSearchInput] = useState("");
   const { records, meta, loading, error, refresh } = useDashboardData(filters);
+  const Page = pages[page];
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -98,24 +87,12 @@ export default function App() {
           ) : error ? (
             <DashboardState type="error" message={error} />
           ) : records.length === 0 ? (
-            <DashboardState type="empty" message="No records match these filters." />
+            <DashboardState
+              type="empty"
+              message="No records match these filters."
+            />
           ) : (
-            <>
-              <StatTile
-                label="Matching records"
-                value={records.length.toLocaleString("en-IN")}
-                detail="Across the loaded dataset"
-              />
-
-              <Card>
-                <DataTable
-                  label={`${page} mandi price records`}
-                  columns={columns}
-                  rows={records.slice(0, 20)}
-                />
-                {records.length > 20 && <p>Showing the first 20 records.</p>}
-              </Card>
-            </>
+            <Page records={records} />
           )}
         </div>
       </main>
